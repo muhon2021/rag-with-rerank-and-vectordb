@@ -924,6 +924,13 @@ a {
   max-width: 900px;
 }
 
+.workshop-title-sub {
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
 .workshop-faq-slide {
   justify-content: flex-start;
   max-width: 820px;
@@ -1168,4 +1175,198 @@ a {
 
 .compare-view-finale .compare-grid {
   flex: 1;
+}
+
+@font-face {
+  font-family: OpenMono;
+  src: url('/brand/openmono-regular-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* OpenCode session — their grey scale, square corners, light logo */
+.session-agents {
+  --bg-primary: #0c0c0c;
+  --bg-panel: #161616;
+  --bg-card: #161616;
+  --bg-hover: #242424;
+  --text-primary: #fafafa;
+  --text-muted: #8f8f8f;
+  --text-secondary: #aeaeae;
+  --accent: #6b8fff;
+  --accent-hover: #8aa4ff;
+  --accent-glow: transparent;
+  --border: #2e2e2e;
+  --radius-sm: 0;
+  --radius-md: 0;
+}
+
+.session-agents-top {
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding-right: 1.25rem;
+}
+
+.session-agents-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.session-agents .workshop-stage-line {
+  min-width: 0;
+  justify-content: center;
+}
+
+.session-agents .workshop-stage-name {
+  font-family: OpenMono, ui-monospace, monospace;
+  font-weight: 400;
+  font-feature-settings: 'calt' 0;
+  letter-spacing: 0;
+  color: #fafafa;
+}
+
+.oc-logo-link {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 4px;
+  line-height: 0;
+}
+
+.oc-logo-link img {
+  display: block;
+  width: 48px;
+  height: 60px;
+}
+
+.oc-site-link {
+  font-family: OpenMono, ui-monospace, monospace;
+  font-feature-settings: 'calt' 0;
+  font-size: 0.8125rem;
+  color: #6b8fff;
+  text-decoration: none;
+}
+
+.oc-site-link:hover {
+  color: #8aa4ff;
+}
+
+.session-agents .workshop-icon-btn,
+.session-agents .workshop-icon-btn-primary,
+.session-agents .details-toggle,
+.session-agents .workshop-progress {
+  border-radius: 0;
+}
+
+.session-agents .workshop-icon-btn-primary {
+  background: #fafafa;
+  border-color: #fafafa;
+  color: #0c0c0c;
+}
+
+.session-agents .workshop-icon-btn-primary:hover {
+  background: #dbdbdb;
+  border-color: #dbdbdb;
+}
+
+.session-agents .workshop-title-slide {
+  background: #0c0c0c;
+}
+
+.session-agents .faq-answer {
+  background: rgba(45, 212, 191, 0.07);
+}
+
+.session-agents .matrix-table thead {
+  background: rgba(45, 212, 191, 0.12);
+}
+
+.session-agents .overview-overlay {
+  background: rgba(16, 22, 20, 0.97);
+  padding: 1.25rem 4.5rem 1.25rem 1.5rem;
+}
+
+.session-agents .intro-talk-point {
+  color: #ccfbf1;
+  background: rgba(45, 212, 191, 0.12);
+  border-color: rgba(45, 212, 191, 0.28);
+}
+
+.point-slide {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  justify-content: flex-start;
+}
+
+.point-lines {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  width: 100%;
+  border: 1px solid #2e2e2e;
+  background: #161616;
+  padding: 1.5rem 1.5rem 1.5rem 1.75rem;
+}
+
+.point-lines li {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #aeaeae;
+  padding-left: 1rem;
+  position: relative;
+}
+
+.point-lines li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: #fafafa;
+}
+
+.point-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 760px;
+  margin-top: 0.75rem;
+}
+
+.point-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid #2e2e2e;
+  background: #161616;
+  color: #6b8fff;
+  font-family: OpenMono, ui-monospace, monospace;
+  font-feature-settings: 'calt' 0;
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+
+.point-link:hover {
+  border-color: #6b8fff;
+  color: #8aa4ff;
+}
+
+.session-notes {
+  max-width: 820px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.session-notes-card {
+  margin-top: 0.25rem;
+}
+
+.session-notes-card li {
+  font-size: 0.95rem;
+  line-height: 1.45;
 }

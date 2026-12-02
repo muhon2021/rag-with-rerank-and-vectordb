@@ -1,4 +1,5 @@
 import WorkshopFlow from './components/WorkshopFlow.jsx';
+import AgentSessionFlow from './components/AgentSessionFlow.jsx';
 import { useHealth } from './hooks/useHealth.js';
 import React, { useEffect, useMemo, useState } from 'react';
 
@@ -71,6 +72,7 @@ export default function App() {
   const pathname = usePathname();
 
   const isDashboard = useMemo(() => pathname.startsWith('/dashboard'), [pathname]);
+  const isRag = pathname === '/rag' || pathname.startsWith('/rag/');
 
   if (isDashboard) {
     return (
@@ -80,12 +82,17 @@ export default function App() {
     );
   }
 
-  return (
-    <WorkshopFlow
-      indexEmpty={indexEmpty}
-      backendOnline={backendOnline}
-      health={health}
-      totalVectors={totalVectors}
-    />
-  );
+  if (isRag) {
+    return (
+      <WorkshopFlow
+        indexEmpty={indexEmpty}
+        backendOnline={backendOnline}
+        health={health}
+        totalVectors={totalVectors}
+        onOpenAgents={() => navigate('/')}
+      />
+    );
+  }
+
+  return <AgentSessionFlow onOpenRag={() => navigate('/rag')} />;
 }

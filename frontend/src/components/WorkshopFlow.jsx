@@ -17,6 +17,7 @@ export default function WorkshopFlow({
   backendOnline,
   health,
   totalVectors,
+  onOpenAgents,
 }) {
   const [stepIndex, setStepIndex] = useState(0);
   const [showDetails, setShowDetails] = useState(false);
@@ -34,6 +35,10 @@ export default function WorkshopFlow({
   useEffect(() => {
     setShowDetails(false);
   }, [stepIndex]);
+
+  useEffect(() => {
+    document.title = 'RAG Learning Lab';
+  }, []);
 
   const goNext = () => {
     if (stepIndex < WORKSHOP_STEPS.length - 1) {
@@ -61,6 +66,11 @@ export default function WorkshopFlow({
         </div>
 
         <div className="workshop-top-actions">
+          {onOpenAgents && (
+            <button type="button" className="details-toggle" onClick={onOpenAgents}>
+              OpenCode
+            </button>
+          )}
           {showPipelineOverview && (
             <button
               type="button"
